@@ -9,8 +9,9 @@ Entry for the [make.fun bounty "The Dinner Table Argument Line"](https://make.fu
 > The heel of the loaf is the best slice, and the middle slices are just soft filler for people afraid of crust.
 
 `main.ts` writes the entry to `/output/entry.txt`. It gates the text first
-(code-point length 1–180 chars, single line, not only whitespace) and then
-reads the file back to verify the bytes on disk match the entry exactly.
+(code-point length 1–180 chars, UTF-8 byte length 1–180 bytes, single line,
+no leading or trailing whitespace, not only whitespace) and then reads the
+file back and compares it byte-for-byte against the entry.
 
 Run it with Node 22.18 or later:
 
